@@ -1,0 +1,12 @@
+{
+  "name": "aurelia",
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": {
+    "package-mac": "electron-packager . AURELIA --platform=darwin --arch=universal --out=dist --overwrite"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-packager": "^17.1.2"
+  }
+}
