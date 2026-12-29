@@ -8,7 +8,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - run: npm install && npm run package-mac
+      - run: sudo apt-get update && sudo apt-get install -y zip
+      - run: npm install electron @electron/packager
+      - run: npx @electron/packager . AURELIA --platform=darwin --arch=universal --out=dist --overwrite
       - run: cd dist/AURELIA-darwin-universal && zip -ry ../../AURELIA-Mac.zip AURELIA.app
       - uses: actions/upload-artifact@v4
         with:
