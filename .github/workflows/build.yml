@@ -1,16 +1,16 @@
-name: Build Mac App
+name: Build AURELIA (Mac & Windows)
 on: [push]
+
 jobs:
-  build:
-    runs-on: ubuntu-latest
+  build-mac:
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - run: sudo apt-get update && sudo apt-get install -y zip
       - run: npm install electron @electron/packager
-      - run: npx @electron/packager . AURELIA --platform=darwin --arch=arm64 --out=dist --overwrite
+      - run: npx @electron/packager . AURELIA --platform=darwin --arch=universal --out=dist --overwrite
       - run: |
           APP_DIR=$(dirname "$(find dist -name "AURELIA.app" -maxdepth 3 | head -n 1)")
           cd "$APP_DIR" && zip -ry "$GITHUB_WORKSPACE/AURELIA-Mac.zip" AURELIA.app
@@ -18,3 +18,18 @@ jobs:
         with:
           name: AURELIA-Mac-USB
           path: AURELIA-Mac.zip
+
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm install electron @electron/packager
+      - run: npx @electron/packager . AURELIA --platform=win32 --arch=x64 --out=dist --overwrite
+      - run: Compress-Archive -Path "dist\AURELIA-win32-x64\*" -DestinationPath "AURELIA-Windows.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AURELIA-Windows-USB
+          path: AURELIA-Windows.zip
